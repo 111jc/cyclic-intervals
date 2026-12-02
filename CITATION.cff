@@ -3,7 +3,8 @@ message: "If you use this proof and reproduction package, please cite the accomp
 type: software
 license: MIT
 title: "Error-correcting interval search on a cycle with prescribed lengths and costs — proof and reproduction package"
-version: "r2"
+version: "1.0.0"
+doi: "10.5281/zenodo.24741882"
 authors:
   - family-names: "Liang"
     given-names: "Jiacong"

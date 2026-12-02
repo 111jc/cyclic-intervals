@@ -1,5 +1,7 @@
 # 指定长度与成本的环形区间纠错搜索
 
+复现包 v1.0.0 已在 Zenodo 归档，版本 DOI 为 `10.5281/zenodo.24741882`。[Zenodo 归档](https://doi.org/10.5281/zenodo.24741882) · [GitHub Release](https://github.com/111jc/cyclic-intervals/releases/tag/v1.0.0)
+
 [英文阅读稿](paper/en.pdf) · [本次运行日志](review/run.log)
 
 分类给定区间长度、最小距离 d ≥ 2 时的最少查询次数，并在指定价格假设下给出最优成本。15 点容许空目标、距离 3 的例子需要 23 次查询。
