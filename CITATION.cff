@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this proof and reproduction package, please cite the accompanying manuscript using the preferred citation below."
+type: software
+license: MIT
+title: "Error-correcting interval search on a cycle with prescribed lengths and costs — proof and reproduction package"
+version: "r2"
+authors:
+  - family-names: "Liang"
+    given-names: "Jiacong"
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  title: "Error-correcting interval search on a cycle with prescribed lengths and costs"
+  authors:
+    - family-names: "Liang"
+      given-names: "Jiacong"
+  year: 2026
+  version: "r2"
+  notes: "Author-review manuscript. Chinese author name: 梁家聪. 指定长度与成本的环形区间纠错搜索"

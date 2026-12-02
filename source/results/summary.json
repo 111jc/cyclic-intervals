@@ -1,0 +1,17 @@
+{
+  "python": "3.13.13",
+  "scipy": "1.18.1",
+  "numpy": "2.5.4",
+  "max_n": 8,
+  "exhaustive_width_menus_ip_instances": 1944,
+  "additional_unweighted_ip_instances": 54,
+  "weighted_grid_instances": 3390,
+  "weighted_ip_instances": 3404,
+  "total_ip_instances": 5402,
+  "plain_integer_multiset_instances": 28,
+  "plain_integer_multisets_visited": 27677,
+  "known_length_block_construction_checks": 324,
+  "example_received_words_checked": 384,
+  "example_two_erasure_decodings": 4048,
+  "status": "all comparisons passed"
+}

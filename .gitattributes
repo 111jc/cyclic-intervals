@@ -1,0 +1,6 @@
+source/** -text
+evidence/** -text
+paper/** -text
+checks/** -text
+checks.json -text
+CITATION.cff -text

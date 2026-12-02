@@ -1,0 +1,11 @@
+{
+  "title": "Error-correcting interval search on a cycle with prescribed lengths and costs — proof and reproduction package",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Liang, Jiacong"
+    }
+  ],
+  "license": "mit",
+  "description": "Manuscript and reproducibility package by Jiacong Liang (梁家聪). Jiacong Liang (梁家聪) makes the code and Lean proof sources for which he can grant rights available under the MIT License. The manuscripts and his own figures and tables are available under Creative Commons Attribution 4.0 International (CC BY 4.0). Third-party material remains subject to its original terms."
+}

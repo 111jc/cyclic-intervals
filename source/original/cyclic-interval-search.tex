@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{30,76,87}
+\definecolor{soft}{RGB}{91,103,108}
+\newcommand{\Zn}{\mathbb Z_n}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.075}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Error-correcting interval search on a cycle}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\hypersetup{pdftitle={Error-correcting interval search on a cycle with prescribed lengths and costs},
+ pdfsubject={Nonadaptive combinatorial search and robust identification}}
+\begin{document}
+\thispagestyle{opening}
+\begin{flushleft}
+{\color{soft}\small Research manuscript \hfill 2 December 2026}\par
+\vspace{13pt}
+{\LARGE\bfseries Error-correcting interval search on a cycle\\[3pt] with prescribed lengths and costs\par}
+\end{flushleft}
+\vspace{2pt}
+\noindent\textbf{Abstract.}
+A query reports whether a cyclic interval contains a target. All queries are chosen in advance, their lengths belong to a prescribed set, and each use of an interval produces a separately corruptible bit. We determine the minimum number of queries for every length set and every prescribed Hamming distance \(d\ge2\), both for a single target and when the target may be absent. If a length between \(2\) and \(n-2\) is available and a target is present, the optimum is \(g\lceil dn/(2g)\rceil\), where \(g\) is the gcd of the cycle size and the allowed lengths. For length-dependent prices, a cheapest interior length gives an exact cost formula from successive gcds. Each additional price tier contributes only through the odd components it merges and the discount of its price from twice the cheapest price. We give optimal constructions, a sharp bound on the saving from mixing interior lengths, and direct integer-programming checks.
+
+\smallskip\noindent\textit{Keywords.} Nonadaptive search, identifying codes, cyclic intervals, error correction, circulant graphs.
+
+\section{Problem and context}
+Consider a ring of \(n\) sites and a device that tests a contiguous window at any starting site. A device that supports windows of widths three and five, for instance, can perform either test repeatedly. With fifteen sites, a single erroneous reply, and the possibility of an empty ring, widths three and five alone require 24 and 25 queries, respectively. Together they require 23. We ask when such savings occur, how large they can be, and when a more expensive width pays for itself.
+
+Write \(\Zn=\mathbb Z/n\mathbb Z\), with addition clockwise. Throughout, \(n\ge4\) and \(\varnothing\ne W\subseteq\{1,\ldots,n-1\}\). A probe \(I(i,k)=\{i,i+1,\ldots,i+k-1\}\) has \(i\in\Zn\) and \(k\in W\). A design is a multiset of probes chosen in a single round. A target at \(x\) gives the incidence word \(c(x)\) of the chosen probes. The empty state, when allowed, gives the zero word. Let \(M(W)\) and \(M_0(W)\) denote the minimum design sizes at pairwise Hamming distance at least \(d\), respectively for exactly one and at most one target. We suppress \(n,d\) in this notation.
+
+For \(e\) arbitrary bit flips and \(s\) identified erasures, the necessary and sufficient distance is \(d=2e+s+1\). Indeed, removing the erased coordinates leaves distance at least \(2e+1\). Conversely, if a pair differs in at most \(2e+s\) places, erase up to \(s\) differences and split the remaining differences into two sets of size at most \(e\). A common received word is then possible. The budget counts individual readings, including repeated readings at one start. All positions stay fixed during acquisition.
+
+\subsection*{Relation to earlier work}
+Cicalese and Amgarten Quitzau characterized one-round fault-tolerant interval group testing on a line when any interval is available. Chang and Lan treated error-tolerant interval tests for consecutive positives in a linear order. The cyclic boundary and the prescribed set of widths change the feasible queries here. \cite{cq,cl}
+
+\pagebreak[3]
+For one odd width \(2r+1<n\), translating all probes identifies the query family with radius-\(r\) balls on the cycle. In the ordinary identifying-code model the signatures are distinct and nonempty. Gravier, Moncel and Semri obtained the gcd lower bound \(g\lceil n/(2g)\rceil\) for that problem. Junnila and Laihonen settled remaining optimal cardinalities for cycles and paths. Kim et al.\ allowed variable radii in noiseless graph-ball search. Laifenfeld and Trachtenberg established the robust multicover formulation for identifying codes. Jean and Seo analyzed single-error correction including target absence for detectors placed on a subset of graph vertices. In our model both the width and the number of readings at a given interval are design variables. \cite{gms,jl,kim,lt,js}
+
+The cut interpretation below gives the interval cuts of cycle augmentation at demand one. Gálvez et al.\ studied the problem for an arbitrary set of candidate links. Gcd chains in order of edge cost, and paths following these chains, also occur in the circulant traveling salesman literature. Our use of such a path is to match alternating vertices, count odd components at each price, and meet a prescribed distance between all signatures. \cite{augment,gw}
+
+\section{Minimum number of probes}
+Call a width \emph{interior} if \(2\le k\le n-2\). Put \(d=2q+\epsilon\), where \(\epsilon\in\{0,1\}\). Throughout the results below \(d\ge2\), so \(q\ge1\). Let \(g=\gcd(n,\{k:k\in W\})\) and \(L=n/g\).
+
+\begin{theorem}\label{th:count}
+For exactly one target,
+\begin{equation}\label{eq:present}
+ M(W)=
+ \begin{cases}
+ g\lceil dL/2\rceil,&W\text{ contains an interior width},\\
+ nq+\epsilon(n-1),&W\subseteq\{1,n-1\}.
+ \end{cases}
+\end{equation}
+If the target may be absent,
+\begin{equation}\label{eq:empty}
+ M_0(W)=
+ \begin{cases}
+ M(W),&\max W\ge3,\\
+ nq+\epsilon\lceil 2n/3\rceil,&\max W=2,\\
+ nd,&W=\{1\}.
+ \end{cases}
+\end{equation}
+All optima are attained by explicit multisets of probes.
+\end{theorem}
+
+\subsection*{Two properties of cyclic intervals}
+Label the gap immediately preceding site \(j\) by \(j\). A probe \(I(i,k)\) changes value at gaps \(i\) and \(i+k\). It therefore gives an undirected edge \(\{i,i+k\}\) on the gaps. Parallel edges record repeated probes or complementary arcs. The allowed endpoint graph has \(g\) components, the cosets of the subgroup generated by \(W\). Each contains \(L\) gaps by Bézout's identity. An edge separates sites \(x,y\) precisely when exactly one of its endpoints lies in the clockwise set of gaps \((x,y]\). In particular, the distance of the pair \(j-1,j\) is the degree at \(j\), with multiplicity.
+
+\begin{lemma}\label{lem:layer}
+One copy of all \(n\) translates of width \(k\), called a layer, separates sites at clockwise displacement \(t\) in exactly
+\[
+  2\min\{t,n-t,k,n-k\}
+\]
+coordinates. Each site occurs in exactly \(k\) probes of the layer.
+\end{lemma}
+\begin{proof}
+The starts of probes containing \(x\) form the \(k\)-interval \([x-k+1,x]\). Take the symmetric difference with its translate by \(t\). Complementing the two intervals or reversing the displacement preserves its size, so take \(k,t\le n/2\). Their overlap has size \(\max(0,k-t)\). Subtracting twice the overlap from \(2k\) proves the formula. The count of starts also gives the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:path}
+Each component of the allowed endpoint graph has a Hamilton path. For any ordering of the allowed widths, the path can visit each coset of every prefix-generated subgroup in a contiguous block.
+\end{lemma}
+\begin{proof}
+Start with the one-vertex path in \(\{0\}\). Suppose a path \(P\) already spans the subgroup \(H\), and add a width \(k\). If \(H+\langle k\rangle\) consists of \(a\) cosets of \(H\), traverse \(P+jk\) for \(j=0,\ldots,a-1\), reversing its order for odd \(j\). The end of one block and the start of the next differ by \(k\). This concatenation visits each vertex exactly once and preserves every earlier block up to reversal. Translate the final path to the other components.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:count}]
+\emph{A present target and an interior width.}
+Every gap has degree at least \(d\). Summing degrees within each component forces at least \(\lceil dL/2\rceil\) probes there. For the construction take \(q\) layers of any interior width. Adjacent sites have distance \(2q\), and every other pair has distance at least \(4q\ge d\), by Lemma~\ref{lem:layer}. If \(d\) is odd, cover every gap with one more endpoint. Pair consecutive vertices of each path in Lemma~\ref{lem:path} from the first vertex onward. If the path has odd order, cover its last vertex by one incident edge. Each edge can be realized by an allowed orientation of a probe. This adds \(g\lceil L/2\rceil\) probes and brings every adjacent distance to at least \(d\). The total is \(g\lceil dL/2\rceil\).
+
+\emph{Singletons and their complements.}
+Let \(x_i\) count probes that test \(\{i\}\) or its complement. Two sites \(i,j\) have distance \(x_i+x_j\). For even \(d\), summing the pair inequalities yields \(\sum_i x_i\ge nq\), attained by the constant vector \(q\). For odd \(d\), if the minimum entry \(t\le q\), the total is at least \(t+(n-1)(d-t)\ge nq+n-1\). If \(t>q\), the same bound holds. Taking one entry \(q\) and all others \(q+1\) attains it. If the width \(n-1\) is available, use complements only. The weight of \(c(i)\) is then \(\sum_{j\ne i}x_j\ge d\), since at least two terms are present and every pair sums to at least \(d\). With singleton probes alone, comparison to the empty state requires \(d\) readings at each site.
+
+\emph{Absence and a width at least three.}
+If an interior \(k\ge3\) is available, use it for the \(q\) layers. Each site already has weight \(qk\ge2q+\epsilon\). The remaining mixed case has interior width \(2\) and also width \(n-1\). Here \(g=1\). Use \(q\) layers of width two. For odd \(d\), use only width \(n-1\) to form the additional path edge cover. This step size is coprime to \(n\), so the cover has \(\lceil n/2\rceil\) distinct arcs. Each omits a different site, and at least two arcs are present. Every site therefore gains at least one positive reading. Even \(d\) needs only the initial layers.
+
+\emph{Absence and maximum width two.}
+For each neighbouring pair \(i,i+1\), consider its two words and the empty word. The three pairwise distances sum to twice the number \(u_i\) of probes meeting \(\{i,i+1\}\), since every nonconstant coordinate contributes two. Thus \(u_i\ge\lceil3d/2\rceil\). A singleton meets two neighbouring pairs and a doubleton meets three. If there are \(m\) probes, \(3m\ge\sum_i u_i\ge n\lceil3d/2\rceil\), giving the stated integer lower bound.
+
+Use \(q\) complete layers of width two. For odd \(d\), add another layer except at the starts \(0,3,\ldots,3(\lfloor n/3\rfloor-1)\). The omitted starts are cyclically separated by at least three sites. The two starts covering site \(i\) are \(i-1,i\), and the two distinguishing \(i\) from \(i+1\) are \(i-1,i+1\). Each pair retains at least one added probe. Non-neighbours already have distance \(4q\). The number added is \(n-\lfloor n/3\rfloor=\lceil2n/3\rceil\).
+\end{proof}
+
+\section{Optimal cost for priced widths}
+Suppose each reading of width \(k\) has price \(p(k)>0\), independent of its start. List the distinct prices as \(p_1<\cdots<p_m\) and let \(W_j=\{k:p(k)\le p_j\}\). Set
+\[
+  g_j=\gcd(n,W_j),\qquad L_j=n/g_j,\qquad M_j=g_j\lceil dL_j/2\rceil,\qquad
+  (z)_+=\max(0,z).
+\]
+
+\begin{theorem}\label{th:price}
+If \(W_1\) contains an interior width, the minimum cost for exactly one target is
+\begin{equation}\label{eq:cost}
+ {\cal C}=p_1M_1-\sum_{j=2}^{m}(2p_1-p_j)_+(M_{j-1}-M_j).
+\end{equation}
+The same formula holds with the empty state if \(W_1\) contains a width between \(3\) and \(n-2\). An optimal design uses only widths of price strictly less than \(2p_1\).
+\end{theorem}
+
+\begin{proof}
+Let a feasible design have \(N\) probes, of which \(X_j\) cost more than \(p_j\). Replace each such probe, for degree counting only, by at most two cheapest probes, one incident to each of its two endpoint gaps. Every gap still has degree at least \(d\). The component degree bound for \(W_j\) gives
+\begin{equation}\label{eq:tail}
+ N+X_j\ge M_j,\qquad N\ge M_m .
+\end{equation}
+Write \(r_j=\min(p_j,2p_1)\). Charging these capped prices gives a lower bound on the actual cost. Decomposition by price increments and \eqref{eq:tail} give
+\begin{align*}
+ {\rm cost}
+ &\ge p_1N+\sum_{j<m}(r_{j+1}-r_j)X_j\\
+ &\ge (2p_1-r_m)M_m+\sum_{j<m}(r_{j+1}-r_j)M_j.
+\end{align*}
+Telescoping yields \eqref{eq:cost}.
+
+For attainment, take \(q\) layers of a cheapest interior width, choosing width at least three if absence is allowed. For even \(d\) these layers suffice, and every \(M_j=nq\). Suppose \(d\) is odd and let \(t\) be the last tier with \(p_t<2p_1\). Build the paths of Lemma~\ref{lem:path} in the graph for \(W_t\), inserting generators in order of price. In every path choose the edges joining vertices \(1,2\), then \(3,4\), and so on in the path order. Cover a leftover final vertex by any cheapest incident probe. This gives exactly \(M_t\) probes in total and attains distance \(d\) by the preceding construction.
+
+Fix \(j<t\). Each final path consists of \(L_t/L_j\) consecutive blocks of length \(L_j\), one for each coset of the subgroup generated by \(W_j\) inside this component. Each edge within a block was constructed from \(W_j\). Crossing a block boundary requires a more expensive generator. A matched edge crosses such a boundary precisely when an odd number of vertices precedes it, counting through the preceding block. If \(L_j\) is even, this never occurs, and \(M_j=M_t\). If \(L_j\) is odd, the number across all paths is
+\[
+ g_t\left\lfloor\frac{L_t/L_j}{2}\right\rfloor=M_j-M_t.
+\]
+For the equality, use \(2M_i=nd+g_i(L_i\bmod 2)\) for odd \(d\). All added probes at leftover vertices have the cheapest price. Consequently \(X_j=M_j-M_t\) for \(j<t\), and \(X_j=0\) for \(j\ge t\). The number at each tier \(2\le j\le t\) is \(M_{j-1}-M_j\). Charging \(p_1\) for all \(M_t\) probes and the price increments for those tiers yields \eqref{eq:cost}.
+\end{proof}
+
+With two prices, let \(\Delta=M_1-M_2\). Whenever \(\Delta>0\), the joint construction replaces two cheapest probes by one higher-priced probe \(\Delta\) times. The cost reduction is \(\Delta(2p_1-p_2)_+\). At equality \(p_2=2p_1\), the all-cheap construction and the minimum-cardinality two-width construction have equal cost. In the fifteen-site example a width-three reading priced at 10 and a width-five reading priced at 16 yield cost 236, compared with 240 using width three alone.
+
+\section{Size of the saving and uncertainty in the target}
+\begin{corollary}\label{cor:gain}
+Suppose all allowed widths are interior and a target is present. Mixing widths saves at most \(n/15\) probes against the best single width. For every odd \(d\ge3\) the bound is attained at \(n=15a\), \(W=\{3a,5a\}\), for every positive integer \(a\).
+\end{corollary}
+\begin{proof}
+For even \(d\) all single widths attain \(nd/2\). At odd \(d\), a width of even additive order \(h_k=n/\gcd(n,k)\) already attains \(nd/2\), so again there is no saving. In the remaining case all orders are odd and at least three. Set \(h=\max_k h_k\) and \(H=\operatorname{lcm}_k h_k\). The generated subgroup has order \(H\), so by \eqref{eq:present} the saving is \(n(1/h-1/H)/2\). If \(h=3\), it vanishes. For \(h=5\) we have \(H\le15\), and for \(h=7\) we have \(H\le105\). Both cases give at most \(n/15\). For \(h\ge9\) the saving is less than \(n/18\). The stated family has orders five and three, so \(H=15\) and equality follows.
+\end{proof}
+
+\begin{samepage}\begin{proposition}\label{prop:block}
+Let one target occupy a consecutive block. If its length \(b\) is known and \(b+\max W\le n\), its start can be recovered at the optima of Theorems~\ref{th:count} and \ref{th:price} with each width \(k\) replaced by \(k+b-1\) at the same price, under the respective hypotheses. If instead the allowed block lengths form a nonempty set \(B\subseteq\{1,\ldots,n-1\}\) containing two consecutive integers, the unit-cost optimum is \(nd\), with or without the empty state, provided some \(k\in W\) satisfies \(k+\max B\le n\).
+\end{proposition}\end{samepage}
+\begin{proof}
+For known length \(b\), the probe \(I(i,k)\) returns one precisely when the start lies in \(I(i-b+1,k+b-1)\). This bijection of translates also preserves the empty word.
+
+Now fix \(b,b+1\in B\). Compare the block \(j-b,\ldots,j-1\) with its extension by site \(j\). A distinguishing probe contains \(j\) and omits \(j-1\), so its start must be \(j\). Distance \(d\) forces \(d\) probes starting at each \(j\). Conversely, one layer of a width \(k\) as in the statement gives, for a block starting at \(x\) of length \(a\), the positive starts \(I(x-k+1,k+a-1)\). This nonempty proper interval determines its length and first site, hence both \(a\) and \(x\). The empty target gives no positive starts. Repeating this layer \(d\) times attains \(nd\).
+\end{proof}
+
+Thus for the fifteen-site example, allowing block lengths one and two raises the optimum from 23 to 45 when one error is permitted. The increase comes from a different set of pairs that must be distinguished, namely a block and a one-site extension of that same block.
+
+\section{Checks, an explicit design, and scope}
+For \(n=15\), use each of the fifteen width-three probes once. Repeat those starting at \(0,1,4,5,6,10,11\), and add \(I(12,5)\). The last probe wraps around to site \(1\). These 23 probes give sixteen words, including the empty word, at minimum distance three. All \(16(1+23)=384\) possible receipts with zero or one flipped bit are distinct. The decoder also recovers the correct state in all \(16\binom{23}{2}=4{,}048\) two-erasure cases. For a three-price example, \(n=27\) and widths \(9,3,2\) at prices \(10,12,16\) give successive counts \(45,42,41\) at \(d=3\). An optimal design uses \(37,3,1\) probes in those price tiers, of total cost 422.
+
+\begin{figure}[htb]
+\centering\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(342,68)
+\newcommand{\gapnode}[3]{\put(#1,#2){\makebox(0,0){\strut #3}}}
+\newcommand{\hprobe}[2]{\put(#1,#2){\line(1,0){28}}}
+\put(0,54){\makebox(47,0)[l]{\(0\bmod 3\)}}
+\put(0,31){\makebox(47,0)[l]{\(2\bmod 3\)}}
+\put(0,8){\makebox(47,0)[l]{\(1\bmod 3\)}}
+\gapnode{79}{54}{0}\gapnode{124}{54}{3}\gapnode{169}{54}{6}\gapnode{214}{54}{9}\gapnode{259}{54}{12}
+\gapnode{79}{31}{5}\gapnode{124}{31}{8}\gapnode{169}{31}{11}\gapnode{214}{31}{14}\gapnode{259}{31}{2}
+\gapnode{79}{8}{10}\gapnode{124}{8}{13}\gapnode{169}{8}{1}\gapnode{214}{8}{4}\gapnode{259}{8}{7}
+\linethickness{.75pt}
+\hprobe{88}{54}\hprobe{178}{54}\hprobe{88}{31}\hprobe{178}{31}
+\hprobe{88}{8}\hprobe{178}{8}\hprobe{223}{8}
+\color{ink}\linethickness{1.2pt}\put(259,38){\line(0,1){10}}
+\put(270,43){\makebox(66,0)[l]{width five}}
+\end{picture}
+\caption{Endpoint gaps after one full layer of width three. The seven horizontal edges are extra width-three probes. One vertical edge joins two odd components, so the eight extra probes cover every gap.}
+\end{figure}
+
+Decoding takes \(O(N+n)\) time for \(N\) readings. If \(u\) of the observed bits are one, the distance at site \(x\) is \(u+\sum_{I\ni x}(1-2r_I)\), summing over observed readings \(r_I\). Apply each increment on its interval, splitting wraparound intervals at zero, and use prefix sums to compute all distances. The empty state has score \(u\). Minimize over the allowed states. The same calculation omits any known erasures.
+
+We separately solved an integer program built from literal interval membership. With one integer \(z_I\ge0\) for each possible probe and a state set \(\mathcal S\), its constraints and objective are
+\begin{equation*}
+ \min \sum_I p(|I|)z_I,\qquad
+ \sum_{I:\,{\bf1}_{I\cap A\ne\varnothing}\ne {\bf1}_{I\cap B\ne\varnothing}}z_I\ge d
+ \quad(A,B\in\mathcal S,\ A\ne B).
+\end{equation*}
+The code constructs these rows from the sets themselves. Capping \(z_I\) at \(d\) preserves feasibility when a larger multiplicity is truncated. We required optimal solver status, zero requested relative gap, agreement of the returned primal and dual objectives to \(10^{-5}\), and integer rechecking of each returned design. Each prescribed construction was also tested against the original signatures.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.75\linewidth}r@{}}
+\toprule
+Instances checked against an independent integer-program formulation & Count\\
+\midrule
+Every nonempty width set, \(4\le n\le8\), \(2\le d\le5\), both state models & 1,944\\
+Single-width and mixed examples at \(n=15\), plus uncertain-block cases & 54\\
+Eligible price assignments at \(4\le n\le6\), \(d\in\{3,4\}\) & 3,390\\
+Additional two- and three-tier instances at \(n=15,27\) & 14\\
+\midrule
+Total with agreement & 5,402\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the price grid, each width was absent or priced at \(2,3,5\), and each state model was included when its cheapest-width hypothesis held. For all 28 four-site instances at \(d=2,3\) we also enumerated probe multisets from size zero upward using ordinary integer arithmetic, merging identical separation columns. The enumeration visited 27,677 candidates. A further 324 checks verified known-length block constructions directly. The supplement provides the Python implementation, per-instance results and the example codewords.
+
+Three restrictions affect interpretation. A common-mode failure of a physical sensor can corrupt multiple readings and must be charged accordingly. The priced theorem assumes a cheapest interior width, with the stronger lower limit of three for possible absence. Finally, the unit-cost theorem starts at distance two. For instance, with \(n=8,W=\{2\},d=1\) and a target present, four probes cannot distinguish the sites. View the chosen probes as edges of the site cycle. Two isolated sites share the empty signature, and the two ends of an isolated edge share its signature. Each nontrivial component must therefore have at least three vertices. Four distinct edges with at most one isolated site cannot do this: if they cover seven or eight sites, their path components number at least three and would require at least nine sites. Repetition cannot improve distance-one separation. Five probes suffice, for example the edges along paths \(0,1,2\) and \(3,4,5,6\). Extending the price formula to cheapest singleton probes, or to limited replication at each start, remains a separate question.
+
+\smallskip\noindent\textbf{Manuscript preparation.}
+An AI assistant developed the arguments, wrote the implementation and drafted the text. The proofs and reproducible computations are provided for independent review.
+
+\begin{thebibliography}{10}\small
+\bibitem{cq} F. Cicalese and J. A. Amgarten Quitzau. 2-Stage fault tolerant interval group testing. In \emph{ISAAC 2007}, LNCS 4835, 858--868, 2007. \doi{10.1007/978-3-540-77120-3_74}.
+\bibitem{cl} H. Chang and W.-C. Lan. Interval group testing for consecutive positives. \emph{Discrete Math.} 340, 1488--1496, 2017. \doi{10.1016/j.disc.2017.02.010}.
+\bibitem{gms} S. Gravier, J. Moncel and A. Semri. Identifying codes of cycles. \emph{European J. Combin.} 27, 767--776, 2006. \doi{10.1016/j.ejc.2004.09.005}.
+\bibitem{jl} V. Junnila and T. Laihonen. Optimal identifying codes in cycles and paths. \emph{Graphs Combin.} 28, 469--481, 2012. \doi{10.1007/s00373-011-1058-6}.
+\bibitem{kim} Y. Kim, M. Kumbhat, Z. L. Nagy, B. Patkós, A. Pokrovskiy and M. Vizer. Identifying codes and searching with balls in graphs. \emph{Discrete Appl. Math.} 193, 39--47, 2015. \doi{10.1016/j.dam.2015.03.018}.
+\bibitem{lt} M. Laifenfeld and A. Trachtenberg. Identifying codes and covering problems. \emph{IEEE Trans. Inform. Theory} 54, 3929--3950, 2008. \doi{10.1109/TIT.2008.928263}.
+\bibitem{js} D. Jean and S. Seo. Error-correcting identifying codes. 2022. \href{https://arxiv.org/abs/2204.11362}{arXiv:2204.11362}.
+\bibitem{augment} W. Gálvez, F. Grandoni, A. Jabal Ameli and K. Sornat. On the cycle augmentation problem: hardness and approximation algorithms. \emph{Theory Comput. Syst.} 65, 985--1008, 2021. \doi{10.1007/s00224-020-10025-6}.
+\bibitem{gw} S. C. Gutekunst and D. P. Williamson. Characterizing the integrality gap of the subtour LP for the circulant traveling salesman problem. \emph{SIAM J. Discrete Math.} 33, 2452--2478, 2019. \doi{10.1137/19M1245840}.
+\end{thebibliography}
+\end{document}

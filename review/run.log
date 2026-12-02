@@ -1,0 +1,54 @@
+Project: cyclic-intervals
+SHA-256: 21 files; 0 original manifests.
+Fresh source copy; no prior build cache.
+
+[source] $ python verify.py verify --output rerun
+Completed every width menu for n=4: 56 instances so far.
+Completed every width menu for n=5: 176 instances so far.
+Completed every width menu for n=6: 424 instances so far.
+Completed every width menu for n=7: 928 instances so far.
+Completed every width menu for n=8: 1944 instances so far.
+Completed weighted grid for n=4: 58 instances so far.
+Completed weighted grid for n=5: 594 instances so far.
+Completed weighted grid for n=6: 3390 instances so far.
+{
+  "python": "3.13.13",
+  "scipy": "1.18.1",
+  "numpy": "2.5.4",
+  "max_n": 8,
+  "exhaustive_width_menus_ip_instances": 1944,
+  "additional_unweighted_ip_instances": 54,
+  "weighted_grid_instances": 3390,
+  "weighted_ip_instances": 3404,
+  "total_ip_instances": 5402,
+  "plain_integer_multiset_instances": 28,
+  "plain_integer_multisets_visited": 27677,
+  "known_length_block_construction_checks": 324,
+  "example_received_words_checked": 384,
+  "example_two_erasure_decodings": 4048,
+  "status": "all comparisons passed"
+}
+Exit 0
+
+[source] $ uv run independent_check.py ../evidence/cyclic-interval-audit.zip rerun/independent.json
+Unit-price rows 500/1998
+Unit-price rows 1000/1998
+Unit-price rows 1500/1998
+Priced rows 750/3404
+Priced rows 1500/3404
+Priced rows 2250/3404
+Priced rows 3000/3404
+All independent checks passed.
+Installed 9 packages in 498ms
+Exit 0
+
+[source] $ python ../checks/compare.py
+Every row in instances.csv matches.
+Every row in weighted.csv matches.
+python 3.13.13
+numpy 2.5.4
+scipy 1.18.1
+Full grids, example design, independent optima and decoding counts agree.
+Exit 0
+
+PASS

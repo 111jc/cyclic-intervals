@@ -1,0 +1,113 @@
+{
+  "n": 15,
+  "widths": [
+    3,
+    5
+  ],
+  "distance": 3,
+  "queries": 23,
+  "states": 16,
+  "clean_or_single_flip_receipts": 384,
+  "two_erasure_decodings": 4048,
+  "probes": [
+    {
+      "start": 0,
+      "width": 3,
+      "copies": 2
+    },
+    {
+      "start": 1,
+      "width": 3,
+      "copies": 2
+    },
+    {
+      "start": 2,
+      "width": 3,
+      "copies": 1
+    },
+    {
+      "start": 3,
+      "width": 3,
+      "copies": 1
+    },
+    {
+      "start": 4,
+      "width": 3,
+      "copies": 2
+    },
+    {
+      "start": 5,
+      "width": 3,
+      "copies": 2
+    },
+    {
+      "start": 6,
+      "width": 3,
+      "copies": 2
+    },
+    {
+      "start": 7,
+      "width": 3,
+      "copies": 1
+    },
+    {
+      "start": 8,
+      "width": 3,
+      "copies": 1
+    },
+    {
+      "start": 9,
+      "width": 3,
+      "copies": 1
+    },
+    {
+      "start": 10,
+      "width": 3,
+      "copies": 2
+    },
+    {
+      "start": 11,
+      "width": 3,
+      "copies": 2
+    },
+    {
+      "start": 12,
+      "width": 3,
+      "copies": 1
+    },
+    {
+      "start": 12,
+      "width": 5,
+      "copies": 1
+    },
+    {
+      "start": 13,
+      "width": 3,
+      "copies": 1
+    },
+    {
+      "start": 14,
+      "width": 3,
+      "copies": 1
+    }
+  ],
+  "words": [
+    "11000000000000000000111",
+    "11110000000000000000101",
+    "11111000000000000000000",
+    "00111100000000000000000",
+    "00001111000000000000000",
+    "00000111110000000000000",
+    "00000011111100000000000",
+    "00000000111110000000000",
+    "00000000001111000000000",
+    "00000000000011100000000",
+    "00000000000001111000000",
+    "00000000000000111110000",
+    "00000000000000011111100",
+    "00000000000000000111110",
+    "00000000000000000001111",
+    "00000000000000000000000"
+  ],
+  "word_order": "positions 0 through 14, then empty; probe order follows expanded probes"
+}

@@ -1,0 +1,5 @@
+[
+  {"args":["python","verify.py","verify","--output","rerun"]},
+  {"args":["uv","run","independent_check.py","../evidence/cyclic-interval-audit.zip","rerun/independent.json"]},
+  {"args":["python","../checks/compare.py"]}
+]

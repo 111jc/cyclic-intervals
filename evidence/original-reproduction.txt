@@ -1,0 +1,72 @@
+Error-correcting interval search on a cycle with prescribed lengths and costs
+Reproduction supplement | 2 December 2026
+
+START HERE
+
+The PDF is an English-language mathematical manuscript. The TeX source
+contains the complete proofs, the figure, and the bibliography. The Python
+program constructs designs and checks them against literal interval responses.
+Sites are numbered 0 through n-1. A query (i,k) covers i through i+k-1 modulo
+n. Each copy consumes one reading. With e flips and s known erasures, choose
+minimum distance d = 2e+s+1. The classification in the paper assumes d >= 2.
+
+From the extracted directory, print a 23-query design for 15 sites, minimum
+distance three, widths three and five, and an allowed empty target:
+
+    python verify.py design 15 3 3 5 --empty
+
+To minimize cost with prices 10 and 16, run:
+
+    python verify.py priced-design 15 3 3=10 5=16 --empty
+
+The second result has 23 queries and cost 236. These two commands use only the
+Python standard library and may return different optimal designs. Width prices
+are entered as positive integers. Rational prices can be scaled jointly.
+
+REPRODUCE THE NUMERICAL CHECKS
+
+The recorded run used Python 3.13.13, NumPy 2.5.4, and SciPy 1.18.1 on Windows.
+Python 3.10 or newer with a compatible SciPy offering scipy.optimize.milp
+should also work. In a Python environment of your choice, run:
+
+    python -m pip install numpy scipy
+    python verify.py verify --output rerun
+
+Keep Python assertions enabled. The program takes the direct OR of each
+allowed interval with each state, compares every unordered pair of states, and
+optimizes one integer variable per allowed start and width. No theorem bounds
+are supplied to the solver. A generic bound of d on each variable is valid
+because every separation coefficient is zero or one. The integer-program
+solver operates numerically. Its primal solution is rechecked with integer
+arithmetic, and its optimal status and dual bound are checked. The small
+enumeration is a separate search from zero queries upward using Python
+integers. The general optimality claims have analytic proofs in the manuscript.
+
+The default run writes four files. Compare the numerical fields with the
+distributed results. Software version strings can differ between machines.
+
+    results/instances.csv    1,998 unit-cost cases, including block targets
+    results/weighted.csv     3,404 priced cases
+    results/summary.json     Counts, recorded versions, and overall status
+    results/example15.json   One design, 16 clean words, and decoding counts
+
+In the CSV files, empty_allowed=1 includes the empty state. The costs column
+width_prices is encoded as width=price pairs. In example15.json, strings print
+the first probe on the left, with repeated probes expanded in listed order.
+In the Python bitset representation this first probe is the least significant
+bit. The functions response_words and decode implement those conventions.
+
+The extra unit-cost cases include six 15-site single-target instances and 48
+instances with two possible consecutive block lengths. The price grid omits
+assignments outside the cheapest-width assumptions of Theorem 4. Further checks
+decode 384 clean-or-single-flip receipts and 4,048 two-erasure patterns, and
+check 324 known-block-length constructions. No random seed or external dataset
+is used by the verification.
+
+BUILD THE PAPER
+
+    tectonic cyclic-interval-search.tex
+
+The source also uses standard LaTeX packages and can be built with XeLaTeX
+twice to resolve cross-references. A TeX installation may need to obtain its
+usual packages on the first build.
